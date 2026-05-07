@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Services | Assistario</title>
+
+  <!-- GOOGLE FONT -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+
+    /* RESET */
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#f7f3f6;
+      overflow-x:hidden;
+      color:#23235b;
+
+      animation:fadeIn 0.6s ease;
+    }
+
+    /* GLOBAL NAVBAR */
+
+    .global-navbar{
+      width:100%;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      padding:20px;
+
+      position:fixed;
+      top:0;
+      left:0;
+
+      z-index:1000;
+
+      background:rgba(212,188,224,0.92);
+
+      backdrop-filter:blur(12px);
+
+      box-shadow:0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    /* NAV LINKS */
+
+    .nav-links{
+      display:flex;
+
+      gap:18px;
+
+      flex-wrap:wrap;
+
+      justify-content:center;
+      align-items:center;
+    }
+
+    /* BUTTONS */
+
+    .nav-links a{
+      padding:14px 26px;
+
+      border-radius:18px;
+
+      text-decoration:none;
+
+      font-size:16px;
+      font-weight:700;
+
+      color:#2E2A5E;
+
+      transition:all 0.3s ease;
+    }
+
+    /* BUTTON COLORS */
+
+    .nav-links a:nth-child(1){
+      background:rgba(230,228,255,0.75);
+    }
+
+    .nav-links a:nth-child(2){
+      background:rgba(255,214,232,0.75);
+    }
+
+    .nav-links a:nth-child(3){
+      background:rgba(214,240,255,0.75);
+    }
+
+    .nav-links a:nth-child(4){
+      background:rgba(251,231,255,0.75);
+    }
+
+    .nav-links a:nth-child(5){
+      background:rgba(255,233,214,0.75);
+    }
+
+    .nav-links a:nth-child(6){
+      background:rgba(233,255,214,0.75);
+    }
+
+    .nav-links a:nth-child(7){
+      background:rgba(255,240,214,0.75);
+    }
+
+    /* HOVER EFFECTS */
+
+    .nav-links a:nth-child(1):hover{
+      background:#8F8ACF;
+      color:white;
+    }
+
+    .nav-links a:nth-child(2):hover{
+      background:#ff6fa5;
+      color:white;
+    }
+
+    .nav-links a:nth-child(3):hover{
+      background:#6fbaff;
+      color:white;
+    }
+
+    .nav-links a:nth-child(4):hover{
+      background:#c77dff;
+      color:white;
+    }
+
+    .nav-links a:nth-child(5):hover{
+      background:#ffb36f;
+      color:white;
+    }
+
+    .nav-links a:nth-child(6):hover{
+      background:#8cd867;
+      color:white;
+    }
+
+    .nav-links a:nth-child(7):hover{
+      background:#ff9f43;
+      color:white;
+    }
+
+    /* NAV ANIMATION */
+
+    .nav-links a:hover{
+      transform:translateY(-5px) scale(1.05);
+
+      box-shadow:0 10px 25px rgba(0,0,0,0.18);
+    }
+
+    /* ACTIVE PAGE */
+
+    .nav-links a.active{
+      background:#6fbaff;
+
+      color:white;
+
+      transform:translateY(-5px) scale(1.05);
+
+      box-shadow:0 10px 25px rgba(0,0,0,0.18);
+    }
+
+    /* MAIN SECTION */
+
+    .services-section{
+      width:100%;
+
+      min-height:100vh;
+
+      padding:140px 8% 100px;
+
+      background:
+      linear-gradient(rgba(255,255,255,0.72), rgba(255,255,255,0.72)),
+      url('https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1600&auto=format&fit=crop');
+
+      background-size:cover;
+
+      background-position:center;
+
+      background-attachment:fixed;
+    }
+
+    .services-container{
+      max-width:1400px;
+
+      margin:auto;
+    }
+
+    /* TOP BADGE */
+
+    .top-badge{
+      width:fit-content;
+
+      margin:0 auto 25px auto;
+
+      padding:12px 28px;
+
+      background:linear-gradient(135deg,#e8c7dd,#f2e3ef);
+
+      color:#23235b;
+
+      border-radius:50px;
+
+      font-size:14px;
+      font-weight:700;
+
+      letter-spacing:1px;
+
+      box-shadow:0 10px 25px rgba(220,180,210,0.25);
+
+      border:1px solid rgba(255,255,255,0.5);
+    }
+
+    /* HEADING */
+
+    .main-heading{
+      text-align:center;
+
+      font-size:58px;
+
+      line-height:1.2;
+
+      font-weight:800;
+
+      max-width:900px;
+
+      margin:0 auto 25px;
+
+      color:#23235b;
+    }
+
+    .highlight{
+      color:#b16b96;
+    }
+
+    /* INTRO */
+
+    .intro-text{
+      max-width:950px;
+
+      margin:0 auto 70px;
+
+      text-align:center;
+
+      font-size:18px;
+
+      line-height:1.9;
+
+      color:#5b6172;
+    }
+
+    /* GRID */
+
+    .services-grid{
+      display:grid;
+
+      grid-template-columns:repeat(2,1fr);
+
+      gap:35px;
+    }
+
+    /* CARD */
+
+    .service-card{
+      background:rgba(255,255,255,0.74);
+
+      backdrop-filter:blur(16px);
+
+      border-radius:28px;
+
+      padding:40px 35px;
+
+      position:relative;
+
+      overflow:hidden;
+
+      box-shadow:0 12px 35px rgba(220,180,210,0.18);
+
+      transition:0.4s ease;
+
+      border:1px solid rgba(255,255,255,0.6);
+    }
+
+    .service-card:hover{
+      transform:translateY(-12px);
+
+      box-shadow:0 20px 45px rgba(220,180,210,0.28);
+    }
+
+    .service-card::before{
+      content:'';
+
+      position:absolute;
+
+      top:0;
+      left:0;
+
+      width:100%;
+      height:6px;
+
+      background:linear-gradient(90deg,#e8c7dd,#f2e3ef);
+    }
+
+    /* ICON */
+
+    .service-icon{
+      width:75px;
+      height:75px;
+
+      border-radius:22px;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      font-size:34px;
+
+      color:#23235b;
+
+      background:linear-gradient(135deg,#e8c7dd,#f2e3ef);
+
+      margin-bottom:25px;
+
+      box-shadow:0 10px 20px rgba(220,180,210,0.22);
+    }
+
+    /* TITLE */
+
+    .service-title{
+      font-size:28px;
+      font-weight:700;
+
+      margin-bottom:18px;
+
+      color:#23235b;
+    }
+
+    /* DESCRIPTION */
+
+    .service-desc{
+      font-size:16px;
+
+      line-height:1.8;
+
+      color:#5b6172;
+
+      margin-bottom:25px;
+    }
+
+    /* SUBTITLE */
+
+    .service-subtitle{
+      font-size:18px;
+      font-weight:700;
+
+      color:#b16b96;
+
+      margin-bottom:18px;
+    }
+
+    /* LIST */
+
+    .service-list{
+      list-style:none;
+    }
+
+    .service-list li{
+      display:flex;
+      align-items:flex-start;
+
+      gap:12px;
+
+      margin-bottom:14px;
+
+      color:#374151;
+
+      line-height:1.7;
+
+      font-size:15px;
+    }
+
+    .service-list li::before{
+      content:"✔";
+
+      color:#b16b96;
+
+      font-weight:bold;
+
+      margin-top:1px;
+    }
+
+    /* PAGE TRANSITION */
+
+    .fade-out{
+      animation:fadeOut 0.45s ease forwards;
+    }
+
+    @keyframes fadeIn{
+
+      from{
+        opacity:0;
+        transform:translateY(15px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+    }
+
+    @keyframes fadeOut{
+
+      from{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+      to{
+        opacity:0;
+        transform:translateY(-15px);
+      }
+
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:992px){
+
+      .main-heading{
+        font-size:48px;
+      }
+
+    }
+
+    @media(max-width:768px){
+
+      .global-navbar{
+        padding:18px 12px;
+      }
+
+      .nav-links{
+        gap:12px;
+      }
+
+      .nav-links a{
+        padding:12px 18px;
+        font-size:14px;
+      }
+
+      .services-grid{
+        grid-template-columns:1fr;
+      }
+
+      .services-section{
+        padding:190px 6% 60px;
+      }
+
+      .main-heading{
+        font-size:38px;
+      }
+
+      .intro-text{
+        font-size:16px;
+      }
+
+    }
+
+    @media(max-width:480px){
+
+      .main-heading{
+        font-size:32px;
+      }
+
+      .service-card{
+        padding:30px 24px;
+      }
+
+      .service-title{
+        font-size:24px;
+      }
+
+      .nav-links{
+        gap:10px;
+      }
+
+      .nav-links a{
+        padding:10px 14px;
+        font-size:13px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- GLOBAL NAVBAR -->
+
+  <nav class="global-navbar">
+
+    <div class="nav-links">
+
+      <a href="../index.html">
+        Home
+      </a>
+
+      <a href="about.html">
+        About
+      </a>
+
+      <a href="services.html" class="active">
+        Services
+      </a>
+
+      <a href="pricing.html">
+        Pricing
+      </a>
+
+      <a href="blogs.html">
+        Blogs
+      </a>
+
+      <a href="testimonials.html">
+        Testimonials
+      </a>
+
+      <a href="contact.html">
+        Contact
+      </a>
+
+    </div>
+
+  </nav>
+
+  <!-- SERVICES SECTION -->
+
+  <section class="services-section">
+
+    <div class="services-container">
+
+      <!-- BADGE -->
+
+      <div class="top-badge">
+        OUR PROFESSIONAL SERVICES
+      </div>
+
+      <!-- HEADING -->
+
+      <h1 class="main-heading">
+
+        Smart Solutions for
+
+        <span class="highlight">
+          Modern Businesses
+        </span>
+
+      </h1>
+
+      <!-- INTRO -->
+
+      <p class="intro-text">
+
+        We provide end-to-end operational, marketing, accounting, and business
+        development services designed to help businesses scale efficiently,
+        improve productivity, and achieve sustainable growth.
+
+      </p>
+
+      <!-- SERVICES GRID -->
+
+      <div class="services-grid">
+
+        <!-- MANAGEMENT -->
+
+        <div class="service-card">
+
+          <div class="service-icon">
+            💼
+          </div>
+
+          <h2 class="service-title">
+            Management Services
+          </h2>
+
+          <p class="service-desc">
+            We help businesses stay organized, productive, and operationally efficient.
+          </p>
+
+          <h3 class="service-subtitle">
+            Services Include
+          </h3>
+
+          <ul class="service-list">
+
+            <li>
+              Operations Management
+            </li>
+
+            <li>
+              Project Management
+            </li>
+
+            <li>
+              Administrative Management
+            </li>
+
+            <li>
+              Inbox & Calendar Management
+            </li>
+
+            <li>
+              Property Management
+            </li>
+
+            <li>
+              Workflow Coordination
+            </li>
+
+            <li>
+              Vendor Coordination
+            </li>
+
+          </ul>
+
+        </div>
+
+        <!-- MARKETING -->
+
+        <div class="service-card">
+
+          <div class="service-icon">
+            📈
+          </div>
+
+          <h2 class="service-title">
+            Marketing Services
+          </h2>
+
+          <p class="service-desc">
+            We create impactful marketing strategies that increase visibility,
+            engagement, and conversions.
+          </p>
+
+          <h3 class="service-subtitle">
+            Services Include
+          </h3>
+
+          <ul class="service-list">
+
+            <li>
+              Email Marketing Campaigns
+            </li>
+
+            <li>
+              Social Media Management
+            </li>
+
+            <li>
+              Google Ads Management
+            </li>
+
+            <li>
+              Meta Ads Campaigns
+            </li>
+
+            <li>
+              Content Planning
+            </li>
+
+            <li>
+              Brand Engagement Strategies
+            </li>
+
+            <li>
+              Analytics & Reporting
+            </li>
+
+          </ul>
+
+        </div>
+
+        <!-- ACCOUNTING -->
+
+        <div class="service-card">
+
+          <div class="service-icon">
+            💰
+          </div>
+
+          <h2 class="service-title">
+            Accounting & Bookkeeping
+          </h2>
+
+          <p class="service-desc">
+            Accurate financial management to keep your business financially healthy.
+          </p>
+
+          <h3 class="service-subtitle">
+            Services Include
+          </h3>
+
+          <ul class="service-list">
+
+            <li>
+              Income & Expense Categorization
+            </li>
+
+            <li>
+              Bank & Credit Card Reconciliation
+            </li>
+
+            <li>
+              Invoice Management
+            </li>
+
+            <li>
+              QuickBooks Management
+            </li>
+
+            <li>
+              P&L Reporting
+            </li>
+
+            <li>
+              Transaction Reconciliation
+            </li>
+
+            <li>
+              Financial Documentation
+            </li>
+
+          </ul>
+
+        </div>
+
+        <!-- BUSINESS DEVELOPMENT -->
+
+        <div class="service-card">
+
+          <div class="service-icon">
+            🚀
+          </div>
+
+          <h2 class="service-title">
+            Business Development
+          </h2>
+
+          <p class="service-desc">
+            Helping businesses grow through strategy, research, and lead generation.
+          </p>
+
+          <h3 class="service-subtitle">
+            Services Include
+          </h3>
+
+          <ul class="service-list">
+
+            <li>
+              Market Research
+            </li>
+
+            <li>
+              Lead Generation
+            </li>
+
+            <li>
+              Sales Support
+            </li>
+
+            <li>
+              Cold Calling
+            </li>
+
+            <li>
+              CRM Management
+            </li>
+
+            <li>
+              Client Relationship Support
+            </li>
+
+            <li>
+              Business Process Optimization
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PAGE TRANSITION SCRIPT -->
+
+  <script>
+
+    document.querySelectorAll("a").forEach(link => {
+
+      link.addEventListener("click", function(e){
+
+        const href = this.getAttribute("href");
+
+        if(href && !href.startsWith("#")){
+
+          e.preventDefault();
+
+          document.body.classList.add("fade-out");
+
+          setTimeout(() => {
+
+            window.location.href = href;
+
+          }, 400);
+
+        }
+
+      });
+
+    });
+
+  </script>
+
+</body>
+
+</html>

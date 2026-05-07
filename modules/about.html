@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>About Us | Assistario</title>
+
+  <!-- GOOGLE FONT -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+
+    /* RESET */
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#f7f4f8;
+      color:#23235b;
+      overflow-x:hidden;
+
+      animation:fadeIn 0.6s ease;
+    }
+
+    /* GLOBAL NAVBAR */
+
+    .global-navbar{
+      width:100%;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      padding:20px;
+
+      position:fixed;
+      top:0;
+      left:0;
+
+      z-index:1000;
+
+      background:rgba(212,188,224,0.92);
+
+      backdrop-filter:blur(12px);
+
+      box-shadow:0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    /* NAV LINKS */
+
+    .nav-links{
+      display:flex;
+
+      gap:18px;
+
+      flex-wrap:wrap;
+
+      justify-content:center;
+      align-items:center;
+    }
+
+    /* BUTTONS */
+
+    .nav-links a{
+      padding:14px 26px;
+
+      border-radius:18px;
+
+      text-decoration:none;
+
+      font-size:16px;
+      font-weight:700;
+
+      color:#2E2A5E;
+
+      transition:all 0.3s ease;
+    }
+
+    /* BUTTON COLORS */
+
+    .nav-links a:nth-child(1){
+      background:rgba(230,228,255,0.75);
+    }
+
+    .nav-links a:nth-child(2){
+      background:rgba(255,214,232,0.75);
+    }
+
+    .nav-links a:nth-child(3){
+      background:rgba(214,240,255,0.75);
+    }
+
+    .nav-links a:nth-child(4){
+      background:rgba(251,231,255,0.75);
+    }
+
+    .nav-links a:nth-child(5){
+      background:rgba(255,233,214,0.75);
+    }
+
+    .nav-links a:nth-child(6){
+      background:rgba(233,255,214,0.75);
+    }
+
+    .nav-links a:nth-child(7){
+      background:rgba(255,240,214,0.75);
+    }
+
+    /* HOVER EFFECTS */
+
+    .nav-links a:nth-child(1):hover{
+      background:#8F8ACF;
+      color:white;
+    }
+
+    .nav-links a:nth-child(2):hover{
+      background:#ff6fa5;
+      color:white;
+    }
+
+    .nav-links a:nth-child(3):hover{
+      background:#6fbaff;
+      color:white;
+    }
+
+    .nav-links a:nth-child(4):hover{
+      background:#c77dff;
+      color:white;
+    }
+
+    .nav-links a:nth-child(5):hover{
+      background:#ffb36f;
+      color:white;
+    }
+
+    .nav-links a:nth-child(6):hover{
+      background:#8cd867;
+      color:white;
+    }
+
+    .nav-links a:nth-child(7):hover{
+      background:#ff9f43;
+      color:white;
+    }
+
+    /* ANIMATION */
+
+    .nav-links a:hover{
+      transform:translateY(-5px) scale(1.05);
+
+      box-shadow:0 10px 25px rgba(0,0,0,0.18);
+    }
+
+    /* ACTIVE PAGE */
+
+    .nav-links a.active{
+      background:#ff6fa5;
+
+      color:white;
+
+      transform:translateY(-5px) scale(1.05);
+
+      box-shadow:0 10px 25px rgba(0,0,0,0.18);
+    }
+
+    /* ABOUT SECTION */
+
+    .about-section{
+      width:100%;
+
+      min-height:100vh;
+
+      padding:140px 8% 90px;
+
+      background:
+      linear-gradient(rgba(255,255,255,0.72), rgba(255,255,255,0.72)),
+      url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600&auto=format&fit=crop');
+
+      background-size:cover;
+
+      background-position:center;
+
+      background-attachment:fixed;
+    }
+
+    .about-container{
+      max-width:1400px;
+
+      margin:auto;
+    }
+
+    /* TOP BADGE */
+
+    .top-badge{
+      width:fit-content;
+
+      padding:12px 26px;
+
+      background:linear-gradient(135deg,#d8c9f2,#efe6f7);
+
+      color:#23235b;
+
+      border-radius:50px;
+
+      font-size:14px;
+      font-weight:700;
+
+      letter-spacing:1px;
+
+      margin:0 auto 25px auto;
+
+      box-shadow:0 10px 25px rgba(210,190,240,0.25);
+
+      text-align:center;
+
+      border:1px solid rgba(255,255,255,0.5);
+    }
+
+    .main-heading,
+    .intro-text{
+      margin-left:auto;
+      margin-right:auto;
+
+      text-align:center;
+    }
+
+    /* MAIN HEADING */
+
+    .main-heading{
+      font-size:58px;
+
+      line-height:1.15;
+
+      font-weight:800;
+
+      color:#23235b;
+
+      max-width:900px;
+
+      margin-bottom:28px;
+    }
+
+    .highlight{
+      color:#9c7bc8;
+    }
+
+    /* INTRO */
+
+    .intro-text{
+      max-width:950px;
+
+      font-size:18px;
+
+      line-height:1.9;
+
+      color:#5b6172;
+
+      margin-bottom:65px;
+    }
+
+    /* MODULE GRID */
+
+    .modules-grid{
+      display:grid;
+
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+      gap:30px;
+
+      margin-bottom:70px;
+    }
+
+    /* MODULE CARD */
+
+    .module-card{
+      background:rgba(255,255,255,0.74);
+
+      backdrop-filter:blur(16px);
+
+      padding:38px;
+
+      border-radius:24px;
+
+      box-shadow:0 10px 35px rgba(210,190,240,0.18);
+
+      transition:0.4s ease;
+
+      position:relative;
+
+      overflow:hidden;
+
+      border:1px solid rgba(255,255,255,0.6);
+    }
+
+    .module-card::before{
+      content:'';
+
+      position:absolute;
+
+      top:0;
+      left:0;
+
+      width:100%;
+      height:5px;
+
+      background:linear-gradient(90deg,#d8c9f2,#efe6f7);
+    }
+
+    .module-card:hover{
+      transform:translateY(-10px);
+
+      box-shadow:0 18px 45px rgba(210,190,240,0.28);
+    }
+
+    /* ICON */
+
+    .module-icon{
+      width:68px;
+      height:68px;
+
+      border-radius:18px;
+
+      background:linear-gradient(135deg,#d8c9f2,#efe6f7);
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      font-size:30px;
+
+      color:#23235b;
+
+      margin-bottom:22px;
+
+      box-shadow:0 10px 20px rgba(210,190,240,0.22);
+    }
+
+    /* TITLE */
+
+    .module-title{
+      font-size:25px;
+      font-weight:700;
+
+      color:#23235b;
+
+      margin-bottom:20px;
+    }
+
+    /* LIST */
+
+    .module-card ul{
+      list-style:none;
+    }
+
+    .module-card ul li{
+      margin-bottom:15px;
+
+      color:#5b6172;
+
+      font-size:16px;
+
+      display:flex;
+      align-items:flex-start;
+
+      gap:12px;
+
+      line-height:1.6;
+    }
+
+    .module-card ul li::before{
+      content:"✔";
+
+      color:#9c7bc8;
+
+      font-weight:bold;
+
+      margin-top:2px;
+    }
+
+    /* WHY US SECTION */
+
+    .why-us{
+      background:linear-gradient(135deg,#d8c9f2,#efe6f7);
+
+      padding:65px;
+
+      border-radius:30px;
+
+      color:#23235b;
+
+      position:relative;
+
+      overflow:hidden;
+
+      box-shadow:0 12px 35px rgba(210,190,240,0.18);
+
+      border:1px solid rgba(255,255,255,0.5);
+    }
+
+    .why-us::before{
+      content:'';
+
+      position:absolute;
+
+      right:-80px;
+      top:-80px;
+
+      width:260px;
+      height:260px;
+
+      background:rgba(255,255,255,0.28);
+
+      border-radius:50%;
+    }
+
+    .why-us::after{
+      content:'';
+
+      position:absolute;
+
+      left:-60px;
+      bottom:-60px;
+
+      width:200px;
+      height:200px;
+
+      background:rgba(255,255,255,0.18);
+
+      border-radius:50%;
+    }
+
+    .why-us h2{
+      font-size:42px;
+
+      margin-bottom:40px;
+
+      font-weight:800;
+
+      position:relative;
+      z-index:2;
+
+      color:#23235b;
+    }
+
+    /* WHY GRID */
+
+    .why-grid{
+      display:grid;
+
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+      gap:25px;
+
+      position:relative;
+      z-index:2;
+    }
+
+    /* WHY ITEM */
+
+    .why-item{
+      background:rgba(255,255,255,0.38);
+
+      padding:30px;
+
+      border-radius:22px;
+
+      backdrop-filter:blur(10px);
+
+      transition:0.3s;
+
+      border:1px solid rgba(255,255,255,0.5);
+    }
+
+    .why-item:hover{
+      background:rgba(255,255,255,0.55);
+
+      transform:translateY(-5px);
+    }
+
+    .why-item h3{
+      font-size:20px;
+
+      margin-bottom:14px;
+
+      color:#23235b;
+
+      font-weight:700;
+    }
+
+    .why-item p{
+      color:#5b6172;
+
+      line-height:1.8;
+
+      font-size:15px;
+    }
+
+    /* PAGE TRANSITION */
+
+    .fade-out{
+      animation:fadeOut 0.45s ease forwards;
+    }
+
+    @keyframes fadeIn{
+
+      from{
+        opacity:0;
+        transform:translateY(15px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+    }
+
+    @keyframes fadeOut{
+
+      from{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+      to{
+        opacity:0;
+        transform:translateY(-15px);
+      }
+
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:992px){
+
+      .main-heading{
+        font-size:48px;
+      }
+
+    }
+
+    @media(max-width:768px){
+
+      .global-navbar{
+        padding:18px 12px;
+      }
+
+      .nav-links{
+        gap:12px;
+      }
+
+      .nav-links a{
+        padding:12px 18px;
+        font-size:14px;
+      }
+
+      .about-section{
+        padding:180px 6% 60px;
+      }
+
+      .main-heading{
+        font-size:38px;
+      }
+
+      .intro-text{
+        font-size:16px;
+      }
+
+      .why-us{
+        padding:40px 25px;
+      }
+
+      .why-us h2{
+        font-size:32px;
+      }
+
+    }
+
+    @media(max-width:480px){
+
+      .main-heading{
+        font-size:32px;
+      }
+
+      .module-card{
+        padding:30px 24px;
+      }
+
+      .module-title{
+        font-size:22px;
+      }
+
+      .nav-links{
+        gap:10px;
+      }
+
+      .nav-links a{
+        padding:10px 14px;
+        font-size:13px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- GLOBAL NAVBAR -->
+
+  <nav class="global-navbar">
+
+    <div class="nav-links">
+
+      <a href="../index.html">
+        Home
+      </a>
+
+      <a href="about.html" class="active">
+        About
+      </a>
+
+      <a href="services.html">
+        Services
+      </a>
+
+      <a href="pricing.html">
+        Pricing
+      </a>
+
+      <a href="blogs.html">
+        Blogs
+      </a>
+
+      <a href="testimonials.html">
+        Testimonials
+      </a>
+
+      <a href="contact.html">
+        Contact
+      </a>
+
+    </div>
+
+  </nav>
+
+  <!-- ABOUT SECTION -->
+
+  <section class="about-section">
+
+    <div class="about-container">
+
+      <!-- BADGE -->
+
+      <div class="top-badge">
+        ABOUT OUR COMPANY
+      </div>
+
+      <!-- HEADING -->
+
+      <h1 class="main-heading">
+
+        Empowering Businesses with
+
+        <span class="highlight">
+
+          Smart Operations &
+          Digital Excellence
+
+        </span>
+
+      </h1>
+
+      <!-- INTRO -->
+
+      <p class="intro-text">
+
+        We are a results-driven business support and digital operations company
+        dedicated to helping businesses streamline operations, scale marketing,
+        and improve overall productivity.
+
+        <br><br>
+
+        With years of experience in office management, project coordination,
+        accounting, digital marketing, and business operations, we provide
+        end-to-end support solutions tailored to modern businesses.
+
+      </p>
+
+      <!-- MODULES -->
+
+      <div class="modules-grid">
+
+        <!-- EXPERTISE -->
+
+        <div class="module-card">
+
+          <div class="module-icon">
+            💼
+          </div>
+
+          <h2 class="module-title">
+            Our Expertise
+          </h2>
+
+          <ul>
+
+            <li>
+              Administrative & Executive Assistance
+            </li>
+
+            <li>
+              Business Operations Management
+            </li>
+
+            <li>
+              Project Coordination
+            </li>
+
+            <li>
+              Accounting & Bookkeeping
+            </li>
+
+            <li>
+              Digital Marketing & Advertising
+            </li>
+
+            <li>
+              Client Communication & Support
+            </li>
+
+            <li>
+              Property & Vendor Management
+            </li>
+
+          </ul>
+
+        </div>
+
+        <!-- DELIVER -->
+
+        <div class="module-card">
+
+          <div class="module-icon">
+            🚀
+          </div>
+
+          <h2 class="module-title">
+            What We Deliver
+          </h2>
+
+          <ul>
+
+            <li>
+              Efficient workflows
+            </li>
+
+            <li>
+              Reliable communication
+            </li>
+
+            <li>
+              Scalable business systems
+            </li>
+
+            <li>
+              High-quality execution
+            </li>
+
+            <li>
+              Long-term client partnerships
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+      <!-- WHY US -->
+
+      <div class="why-us">
+
+        <h2>
+          Why Choose Us?
+        </h2>
+
+        <div class="why-grid">
+
+          <div class="why-item">
+
+            <h3>
+              All-in-One Solutions
+            </h3>
+
+            <p>
+              Multi-service business support under one roof for seamless
+              operations, stronger collaboration, and faster execution.
+            </p>
+
+          </div>
+
+          <div class="why-item">
+
+            <h3>
+              Professional Team
+            </h3>
+
+            <p>
+              Experienced professionals focused on delivering precision,
+              reliability, innovation, and sustainable business growth.
+            </p>
+
+          </div>
+
+          <div class="why-item">
+
+            <h3>
+              Cost Effective
+            </h3>
+
+            <p>
+              Smart and scalable services designed to maximize value while
+              reducing operational costs and increasing efficiency.
+            </p>
+
+          </div>
+
+          <div class="why-item">
+
+            <h3>
+              Client Focused
+            </h3>
+
+            <p>
+              Personalized communication, dedicated support, and long-term
+              partnership driven solutions tailored to your goals.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PAGE TRANSITION SCRIPT -->
+
+  <script>
+
+    document.querySelectorAll("a").forEach(link => {
+
+      link.addEventListener("click", function(e){
+
+        const href = this.getAttribute("href");
+
+        if(href && !href.startsWith("#")){
+
+          e.preventDefault();
+
+          document.body.classList.add("fade-out");
+
+          setTimeout(() => {
+
+            window.location.href = href;
+
+          }, 400);
+
+        }
+
+      });
+
+    });
+
+  </script>
+
+</body>
+
+</html>
